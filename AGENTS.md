@@ -40,3 +40,9 @@ mypy runs in strict mode on the package only (tests, docs, examples are excluded
 ## Release
 
 Publishing to PyPI happens automatically via GitHub Actions (`.github/workflows/publish.yml`) when a GitHub release is created. Bump `version` in `pyproject.toml` first.
+
+## Pull requests
+
+For LLM-authored pull requests, always include the models and harness used and estimate the token cost in USD.
+
+Add a haiku at the end, unless a human reviewed the code.
