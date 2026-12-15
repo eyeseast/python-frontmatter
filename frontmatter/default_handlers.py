@@ -262,10 +262,17 @@ class YAMLHandler(BaseHandler):
     def export(self, metadata: dict[str, object], **kwargs: object) -> str:
         """
         Export metadata as YAML. This uses yaml.SafeDumper by default.
+
+        The front matter start delimiter is already the YAML document
+        start marker, so ``explicit_start`` is always disabled here.
+        Letting PyYAML emit its own ``---`` line would produce two
+        opening markers, which ``loads`` reads as an empty metadata
+        block followed by the real metadata in the content.
         """
         kwargs.setdefault("Dumper", SafeDumper)
         kwargs.setdefault("default_flow_style", False)
         kwargs.setdefault("allow_unicode", True)
+        kwargs["explicit_start"] = False
 
         metadata_str = yaml.dump(metadata, **kwargs).strip()  # type: ignore[call-overload]
         return u(metadata_str)  # ensure unicode
