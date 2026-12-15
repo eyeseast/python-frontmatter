@@ -134,6 +134,19 @@ class FrontmatterTest(unittest.TestCase):
 
         self.assertTrue("+++" in dump)
 
+    def test_dumping_with_explicit_start(self):
+        "explicit_start=True must not write a second opening marker"
+        post = frontmatter.Post("Body", title="Example")
+
+        dump = frontmatter.dumps(post, explicit_start=True)
+
+        # the start delimiter is the document start marker, so the
+        # output is the same as a default dump and round-trips
+        self.assertEqual(dump, frontmatter.dumps(post))
+        reloaded = frontmatter.loads(dump)
+        self.assertEqual(reloaded.metadata, {"title": "Example"})
+        self.assertEqual(reloaded.content, "Body")
+
     def test_dump_to_file(self):
         "dump post to filename"
         post = frontmatter.load("tests/yaml/hello-world.txt")
